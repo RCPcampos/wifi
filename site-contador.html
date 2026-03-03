@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Armadilha 😈</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFE135;
+    --red: #FF3B3B;
+    --dark: #1a1a2e;
+    --darker: #0f0f1a;
+    --green: #00FF87;
+    --white: #f5f5f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--darker);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 40px 20px 60px;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated BG */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(255,225,53,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(255,59,59,0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .header .skull {
+    font-size: 3rem;
+    animation: bounce 1.5s infinite;
+    display: inline-block;
+  }
+
+  .header h1 {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    color: var(--yellow);
+    letter-spacing: 2px;
+    text-shadow: 4px 4px 0px var(--red);
+    line-height: 1.1;
+    margin-top: 8px;
+  }
+
+  .header p {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.9rem;
+    margin-top: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* Monkey Section */
+  .monkey-section {
+    width: 100%;
+    animation: fadeUp 0.7s 0.2s ease both;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .monkey-frame {
+    width: 100%;
+    border: 3px solid rgba(255,225,53,0.3);
+    border-radius: 24px;
+    background: rgba(255,255,255,0.03);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .monkey-frame img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 16px;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 10px 30px rgba(255,225,53,0.2));
+  }
+
+  /* Counter Section */
+  .counter-section {
+    width: 100%;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .counter-card {
+    background: linear-gradient(135deg, rgba(255,59,59,0.15), rgba(255,225,53,0.1));
+    border: 2px solid rgba(255,59,59,0.3);
+    border-radius: 24px;
+    padding: 36px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .counter-card::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -60%;
+    width: 220%;
+    height: 220%;
+    background: conic-gradient(from 0deg, transparent 0deg, rgba(255,225,53,0.04) 60deg, transparent 120deg);
+    animation: spin 8s linear infinite;
+    pointer-events: none;
+  }
+
+  .trophy {
+    font-size: 3rem;
+    animation: pulse 1.8s ease-in-out infinite;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .congrats-text {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(1.3rem, 4vw, 1.9rem);
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .congrats-text .parabens {
+    color: var(--yellow);
+    font-size: 1.2em;
+    text-shadow: 2px 2px 0 rgba(255,59,59,0.5);
+  }
+
+  .number-display {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(2.8rem, 10vw, 5rem);
+    padding: 10px 36px;
+    border-radius: 16px;
+    letter-spacing: 4px;
+    box-shadow: 0 8px 30px rgba(255,59,59,0.5), inset 0 1px 0 rgba(255,255,255,0.15);
+    position: relative;
+    z-index: 1;
+    animation: pop 0.5s 1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    min-width: 180px;
+  }
+
+  .end-text {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(1.2rem, 3.5vw, 1.7rem);
+    color: var(--green);
+    margin-top: 16px;
+    letter-spacing: 1px;
+  }
+
+  .end-text .trap {
+    color: var(--yellow);
+    font-size: 1.2em;
+  }
+
+  .share-hint {
+    margin-top: 20px;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* Confetti */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 14px;
+    opacity: 0;
+    animation: confettiFall linear forwards;
+    border-radius: 2px;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.3); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes confettiFall {
+    0% { top: -20px; opacity: 1; transform: translateX(0) rotate(0deg); }
+    100% { top: 110vh; opacity: 0.7; transform: translateX(var(--drift)) rotate(720deg); }
+  }
+
+  /* Reset button */
+  .reset-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.2);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.7rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .reset-btn:hover {
+    border-color: rgba(255,59,59,0.5);
+    color: rgba(255,59,59,0.6);
+  }
+</style>
+</head>
+<body>
+
+<div class="confetti-container" id="confettiContainer"></div>
+
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="skull">😈</div>
+
+  </div>
+
+  <!-- Monkey Image -->
+  <div class="monkey-section">
+    <div class="monkey-frame">
+      <img src="2a2fa0db3179d4b4ec39d1a8a1eeda7d.jpg" alt="Macaco famoso fazendo selfie" />
+    </div>
+  </div>
+
+  <!-- Counter -->
+  <div class="counter-section">
+    <div class="counter-card">
+      <span class="trophy">🏆</span>
+      <div class="congrats-text">
+        <span class="parabens">PARABÉNS!</span><br>
+        Você é o número
+      </div>
+      <div class="number-display" id="counterDisplay">...</div>
+
+      <div class="share-hint"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // ─── Storage helpers ───────────────────────────────────────────────────────
+  async function getCount() {
+    try {
+      const result = await window.storage.get('visit-count', true);
+      return result ? parseInt(result.value) || 0 : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  async function setCount(n) {
+    try {
+      await window.storage.set('visit-count', String(n), true);
+    } catch (e) {}
+  }
+
+  // ─── Init counter ──────────────────────────────────────────────────────────
+  async function initCounter() {
+    const current = await getCount();
+    const next = current + 1;
+    await setCount(next);
+    animateNumber(next);
+    launchConfetti();
+  }
+
+  function animateNumber(target) {
+    const el = document.getElementById('counterDisplay');
+    let start = Math.max(1, target - 20);
+    let current = start;
+    const step = () => {
+      el.textContent = current;
+      if (current < target) {
+        current++;
+        setTimeout(step, current < target - 5 ? 30 : 80);
+      } else {
+        el.textContent = target;
+      }
+    };
+    setTimeout(step, 900);
+  }
+
+  // ─── Reset ─────────────────────────────────────────────────────────────────
+  async function confirmReset() {
+    if (confirm('Zerar o contador para 0?')) {
+      await setCount(0);
+      document.getElementById('counterDisplay').textContent = '0';
+    }
+  }
+
+  // ─── Confetti ──────────────────────────────────────────────────────────────
+  function launchConfetti() {
+    const container = document.getElementById('confettiContainer');
+    const colors = ['#FFE135','#FF3B3B','#00FF87','#FF9BFF','#5DE4FF','#FF8A00'];
+    for (let i = 0; i < 80; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.width = (8 + Math.random() * 8) + 'px';
+      piece.style.height = (10 + Math.random() * 10) + 'px';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      piece.style.setProperty('--drift', (Math.random() * 200 - 100) + 'px');
+      piece.style.animationDuration = (2 + Math.random() * 3) + 's';
+      piece.style.animationDelay = (Math.random() * 1.5) + 's';
+      container.appendChild(piece);
+      setTimeout(() => piece.remove(), 6000);
+    }
+  }
+
+  // ─── Start ─────────────────────────────────────────────────────────────────
+  initCounter();
+</script>
+</body>
+</html>
